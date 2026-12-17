@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = ROOT / "skills"
 EXPECTED_SKILLS = {
     "data-topic-plotting",
+    "glodon-takeoff-cost",
     "jgsjdq-migration-workflow",
     "parser-output-manual-annotation",
     "repo-development-protocol",

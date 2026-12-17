@@ -1,0 +1,4 @@
+interface:
+  display_name: "广联达文件结构与造价数据读取"
+  short_description: "识别广联达工程与导出报表，按表、字段和关联键批量读取可追溯量价"
+  default_prompt: "使用 $glodon-takeoff-cost 识别这批广联达资料，根据字段地图按需读取原始工程量、算式或计价构成，保留来源和单位。"

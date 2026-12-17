@@ -29,6 +29,68 @@
       ]
     },
     {
+      "name": "glodon-takeoff-cost",
+      "path": "skills/glodon-takeoff-cost",
+      "description": "识别广联达工程与标准导出报表，定位 GTJ、GQI4、GBQ6、计量和计价 XLSX 的内部文件、数据表、字段、关联键、单位及计算式。适用于第一次接手造价资料、按需查询、批量提取、量价核对，以及据这些数据编制手算书、标前成本或工程造价说明书。普通自制 Excel 和地区模板不套用本解析规则。",
+      "files": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 364,
+          "sha256": "f99619fdf08d989e1dbc3d05f3a4341cababf5ed7a3979d56023bc10b51a967f"
+        },
+        {
+          "path": "references/deliverables.md",
+          "bytes": 9297,
+          "sha256": "7345fad8d7a3959e2564fc0c325fc0bc2998b5bafa92a41599222581de292d5f"
+        },
+        {
+          "path": "references/reading.md",
+          "bytes": 8457,
+          "sha256": "9216c032698c425842e3cf6a007399dbeb823404802ee409e67dfa50abbfb50e"
+        },
+        {
+          "path": "references/report-map.md",
+          "bytes": 16738,
+          "sha256": "64b7c0351cfc6e1c4b7747f49716d49717bf637e55ffd3bf3987d7e43b5af530"
+        },
+        {
+          "path": "references/source-map.md",
+          "bytes": 20118,
+          "sha256": "04cbb667b288a43557ece47d3142d1df6077360d65f0802758f319d570cbd3df"
+        },
+        {
+          "path": "scripts/exports.py",
+          "bytes": 12540,
+          "sha256": "c47d6fd60ba85a76d8291e8401bdc4c1d29ae149fb57a2ebb44fce9b5a5474e8"
+        },
+        {
+          "path": "scripts/glodon.py",
+          "bytes": 16265,
+          "sha256": "e5793bc7801ad8bfc4202b9f964d9ae7c32ee4b2e6c5ae8a75597cf337fd4a1d"
+        },
+        {
+          "path": "scripts/gtj.py",
+          "bytes": 9455,
+          "sha256": "9cad4c6629026add5ad679e64b70a62801a0fee0a8fdc39b160b6606236c5c4c"
+        },
+        {
+          "path": "scripts/pricing.py",
+          "bytes": 12265,
+          "sha256": "b292031f44c595c31e9d832c0f356bc2571feb6835b38eede018e6bca5e484bc"
+        },
+        {
+          "path": "scripts/test_glodon.py",
+          "bytes": 8836,
+          "sha256": "16fe2190d89fb8a50532a9e0ced33cffff3b3a02eb43392a8be18fdd7d39281b"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 3669,
+          "sha256": "cca193777ab1290e9451835d3c5ba46af9fcea944b6a743b026a1a46f9c4fafe"
+        }
+      ]
+    },
+    {
       "name": "jgsjdq-migration-workflow",
       "path": "skills/jgsjdq-migration-workflow",
       "description": "Code migration workflow for rebuilding old C:\\GitHub\\jgsjdq projects inside C:\\GitHub\\new-jgsjdq with strict JSON contracts, calculation/display consistency, DOCX rendering audits, project-management discipline, and AIOps-style quality gates. Use when the user asks how to write new-jgsjdq from old jgsjdq, mentions 施工流程 as coding workflow, A03/A15 calculation-book migration, JSON强形式, display-layer vs calculation-layer consistency, formula/table/Book IR contracts, renderer checks, or AIOps checks for calculation-book pipelines.",
