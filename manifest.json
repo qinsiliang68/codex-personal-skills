@@ -172,8 +172,8 @@
         },
         {
           "path": "references/windows-node-operations.md",
-          "bytes": 9079,
-          "sha256": "530ca25428707774e6a2c07b99d860b9e6014510dd1968e5eaa763b6b286cef9"
+          "bytes": 14011,
+          "sha256": "c4bd1f83d02d20eac4a793464d8a1d7b2743eab12d626817c07e125189b8a3e4"
         },
         {
           "path": "scripts/probe-windows-gpu-node.ps1",

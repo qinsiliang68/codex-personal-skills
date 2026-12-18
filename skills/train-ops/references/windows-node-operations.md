@@ -46,6 +46,46 @@ For a new/repaired node, first verify identity and authorized access, then deplo
 - Identify this task's SSH/SCP/SFTP processes and connections, including configured forwarded ports, when diagnosing contention or abandoned work. Do not mistake a user-owned tunnel for an abandoned control session or kill it. Node-to-node transfers count toward observed network and disk load, but there is no fixed fleet-wide SSH connection cap; reduce a concurrent burst only when measured resource pressure or connection failures warrant it.
 - A dropped SSH control connection can coexist with healthy background training. Verify process/output identity after reconnecting before relaunch. Reboot/wake tests require authorization and must not interrupt other users' work.
 
+## Diagnose Windows training and inference interruptions
+
+### Free RAM but little commit headroom
+
+The bundled probe reports physical memory and working sets. For allocation failures, loader startup spikes or low commit warnings, also sample these counters on the affected node before launch, after workers start and after release.
+
+```powershell
+$memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory -ErrorAction Stop
+if ($null -eq $memory.CommitLimit -or $null -eq $memory.CommittedBytes) {
+    throw 'Commit counters unavailable'
+}
+[pscustomobject]@{
+    AvailableMiB = $memory.AvailableMBytes
+    CommitHeadroomMiB = [math]::Floor(($memory.CommitLimit - $memory.CommittedBytes) / 1MB)
+} | Format-List
+Get-CimInstance Win32_PageFileUsage -ErrorAction Stop |
+    Select-Object Name, AllocatedBaseSize, CurrentUsage, PeakUsage
+```
+
+- Check free space on the volume hosting each page file, even when checkpoints go elsewhere. Record whether Windows manages paging automatically. Recheck the limit after growth instead of assuming space will be available. Changing paging settings requires authorization. See [Microsoft's guide to page files and system commit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file).
+- Compare private bytes by process tree, including the training parent, loader workers and inference lanes. Track their creation times and sample comparable phases repeatedly. A startup increase followed by a plateau differs from continued growth at steady load. Check GPU memory separately.
+- If the active job is advancing with little headroom, defer another launch and measure again. For CPU contention alone, prefer an authorized temporary affinity limit, record the original mask and verify restoration. Do not silently change batch size, workers or sampling order in a controlled comparison.
+
+### Confirm a stale process before intervening
+
+Match the executable, PID, creation time, parent chain, task, command and output destination to an earlier job. A missing parent, old timestamp, waiting thread, idle GPU or Python reading stdin alone is inconclusive. Check for child workers, open connections, CPU and I/O deltas and advancing receipts across samples. Allow for the longest active unit. Protect interactive applications and unrelated jobs.
+
+For cleanup to relieve memory pressure, require actual pressure, clear ownership and permission to terminate the specific stale work. Revalidate process identity immediately before acting to guard against PID reuse. Prefer a scoped graceful stop. Never select processes by executable name alone. Verify exit, compare headroom before and after, and confirm the active job advances beyond its previous epoch or completed unit.
+
+### SSH timeout during dispatch
+
+Recheck node identity through the approved route. Match the remote plan hash, scheduled task action and state, process tree, output root and latest durable result. If the intended job is running, reconnect monitoring and record the observation time separately from its launch time. If finished, validate its outputs. A copied package alone proves only staging. When registration failed, confirm no active owner or valid result before assigning the unit elsewhere. If the node remains unreachable, preserve the uncertainty and avoid duplicate dispatch.
+
+### Progress file replacement fails
+
+- Identify the exact failed operation and paths in the traceback. [Windows error 32 indicates a sharing violation and error 5 indicates access denied](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-). Check the task identity, directory permissions, read-only attributes and competing writers before attributing it to a transient lock.
+- For readers of an atomically replaced snapshot, open with read access and `[IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete` to [allow renaming while the file is open](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew). Dispose the reader and stream in `finally`. Verify with a temporary snapshot that replacement succeeds while a reader is open.
+- If a transient lock is confirmed and a code change is authorized, close the completed temporary file and retry only its same-directory replacement within a short explicit time limit. Keep the previous snapshot readable, log contention and propagate persistent or unrelated errors. Do not restart training, relax validation or retry the whole inference job just to refresh progress.
+- After an interrupted run, preserve logs and the last good snapshot. Verify the original manifest and checkpoint hashes, match each completed unit's receipt to its input, expected frame or sample count and output hash, and resume only uncovered units. Confirm progress passes the interruption point. Count unique accepted units across attempts and subtract prior completed work when estimating the resumed rate.
+
 ## Optional raw-fact probe
 
 Use `../scripts/probe-windows-gpu-node.ps1` only when its bundle is useful; otherwise use smaller direct probes. It runs locally on the inspected Windows node and makes no SSH connection or operational changes.
