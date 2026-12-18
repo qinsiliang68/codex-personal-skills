@@ -32,7 +32,7 @@ Reuse the project ledger or a compact handoff table. Do not invent a task databa
 
 Do not guess missing scientific parameters, role coverage, or temperature limits. Ask only for a missing decision that blocks safe work; continue independent authorized checks. Do not invent a class timetable or repeatedly ask for one after the user has given an applicable availability rule.
 
-For Windows LAN nodes, read [Windows node operations](references/windows-node-operations.md). It covers background/display separation, task settings, and configurable fleet policy examples. Numerical examples are not universal hardware specifications.
+For Windows LAN nodes, read [Windows node operations](references/windows-node-operations.md). It covers background/display separation, task settings, and configurable fleet policy examples. Numerical examples are not universal hardware specifications. For cross-device planning, load balancing, repeated inference waves and end-to-end throughput optimization, use `multi-gpu-fleet` if available.
 
 ## Work stages and acceptance gates
 
@@ -61,7 +61,7 @@ These gates apply per defined unit, not as a fleet-wide barrier. **Checkpoint re
    - other users' actual resource use, not just installed software or a process name;
    - task state, real exit code, exact command/output root, parent and child processes, and relevant log tail;
    - current training/inference work and the set of newly validated outputs since the preceding inspection.
-4. Choose one bounded action, perform it within authorization, and verify its effect before the next decision. Deploy nodes one at a time in the current requested order; a fleet recovery may require an initial inventory before assignment.
+4. Choose one bounded action, perform it within authorization, and verify its effect before the next decision. Run independent node preparations and launches concurrently by default when resources and authorization permit. Honor an explicit node order or dependency, and serialize only the affected operations. A fleet recovery may require an initial inventory before assignment.
 5. Report state, evidence time, action, remaining work, next check, and material risk. Stay quiet between checks when only meaningful changes were requested. Alert on failures, overheating, other-user conflicts, required user action, and verified completion.
 
 Use short single-purpose commands or scripts for raw facts, one bounded transfer, packaging, or a mechanical validator. Scripts may check paths, exit codes, counts, sizes, and hashes. Keep recovery choices, scheduling, exception interpretation, and next actions in the agent. No automatic retry or decision loop merely to reduce tool calls.

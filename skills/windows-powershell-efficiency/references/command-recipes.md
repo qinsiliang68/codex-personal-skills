@@ -321,6 +321,21 @@ ruff check src\trainer.py
 
 Run broader checks only when the affected surface or repository policy justifies them.
 
+## Summarize structured data once
+
+Use the current PowerShell version's supported object types. In PowerShell 7, a JSON dictionary can be loaded once as a hashtable and used in several calculations:
+
+```powershell
+$receipt = Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json -AsHashtable
+[pscustomobject]@{
+    Completed = $receipt.completed.Count
+    Remaining = $receipt.remaining.Count
+    State = $receipt.state
+} | ConvertTo-Json -Compress
+```
+
+On Windows PowerShell 5.1, use ordinary `ConvertFrom-Json` and materialize property collections when counting dictionary-like objects. For repeated monitoring, aggregate only new or unresolved receipts and keep existing accepted evidence. For many remote hosts, bundle related read-only fields into one bounded in-memory request per host, launch independent requests in parallel using the available orchestration tool, and return compact structured rows with host identity and errors. Preserve a separate timeout and exit outcome for each host. Use a single resolved interpreter for large multi-file parsing instead of spawning it once per file.
+
 ## Show exact properties when needed
 
 Prefer raw compact values:

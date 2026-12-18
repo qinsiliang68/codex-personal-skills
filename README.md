@@ -23,6 +23,7 @@ This is a public, versioned collection of personal Codex skills maintained by `q
 | `data-topic-plotting` | 将实验数据整理成易读表格、图表和 HTML 报告，强调可见差异与轴尺度诚实性。 |
 | [`glodon-takeoff-cost`](skills/glodon-takeoff-cost/SKILL.md) | 识别广联达 GTJ、GQI4、GBQ6 工程和导出报表，按需读取工程量、算式与组价明细，追溯原始记录。 |
 | `jgsjdq-migration-workflow` | 以强 JSON 合同、计算/展示一致性和 Word/Open XML 验收迁移工程计算书项目。 |
+| [`multi-gpu-fleet`](skills/multi-gpu-fleet/SKILL.md) | 多机多卡并行训练与推理，按实测吞吐量均衡任务、预检资源、减少批次尾部等待，并验证交付。 |
 | `parser-output-manual-annotation` | 对 OCR/PDF parser 的 Markdown 输出执行人工标注、保真检查和训练数据准备。 |
 | `repo-development-protocol` | 对代码、配置、schema、管线和文档修改执行 DAA、TDD、验证和小回滚单元。 |
 | `repo-file-management` | 管理仓库文件身份、生命周期、目录边界、清单、生成物和发布资产。 |

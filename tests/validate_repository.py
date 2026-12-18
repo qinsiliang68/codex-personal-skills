@@ -15,6 +15,7 @@ EXPECTED_SKILLS = {
     "data-topic-plotting",
     "glodon-takeoff-cost",
     "jgsjdq-migration-workflow",
+    "multi-gpu-fleet",
     "parser-output-manual-annotation",
     "repo-development-protocol",
     "repo-file-management",

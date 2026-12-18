@@ -108,6 +108,18 @@
       ]
     },
     {
+      "name": "multi-gpu-fleet",
+      "path": "skills/multi-gpu-fleet",
+      "description": "Plan and run authorized GPU training or inference across multiple GPUs and machines, minimize total delivery time, balance measured workloads, prepare resources in parallel, diagnose bottlenecks, and recover incomplete shards. Use for fleet scheduling, repeated video inference, concurrency benchmarking, and throughput or turnaround optimization.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 9189,
+          "sha256": "4b09da0cc4a9e96bd142074faf6808967d079c1e5df3d5a30dbdb627de52671a"
+        }
+      ]
+    },
+    {
       "name": "parser-output-manual-annotation",
       "path": "skills/parser-output-manual-annotation",
       "description": "Manual annotation protocol for parser-output Markdown from OCR/PDF parsers such as PaddleOCR, Docling, Marker, or similar pipelines. Use when Codex is asked to label parser output documents, repair annotation tags, create human-review extracts, compare labels, or prepare training data from parsed Markdown while preserving original text.",
@@ -170,8 +182,8 @@
         },
         {
           "path": "SKILL.md",
-          "bytes": 24342,
-          "sha256": "9fe207926dd43761817aab32d2584e559ff6ddbc45a021f590fd597222205825"
+          "bytes": 24627,
+          "sha256": "dfdfc5e9deb0e8c77515805d27d92c3899f6114c6df5aa37d54b40ddd5d6546e"
         }
       ]
     },
@@ -182,8 +194,8 @@
       "files": [
         {
           "path": "references/command-recipes.md",
-          "bytes": 10302,
-          "sha256": "6590fc473758d44b71ede24eb7035aa69f076350271dccc7d392eb211c596daa"
+          "bytes": 11411,
+          "sha256": "a405bc564926d0f6638e31bab2185e290c4ffe3ae9ed0035097ebd77a86e2c08"
         },
         {
           "path": "references/error-playbook.md",
@@ -192,8 +204,8 @@
         },
         {
           "path": "SKILL.md",
-          "bytes": 13730,
-          "sha256": "9cc4ec97cf59885410ce1816d19b0478b8d86dbc7e623331abf6751e7b1a17d3"
+          "bytes": 15965,
+          "sha256": "ee1b3566c6536d0804d703c8b931a5593414f69e9d708444dc95b7980afc2e82"
         }
       ]
     }

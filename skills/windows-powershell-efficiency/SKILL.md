@@ -21,6 +21,14 @@ Optimize commands in this order:
 
 Prefer a simple, explicit command over a clever one-liner.
 
+## Minimize elapsed time and repeated work
+
+- Batch independent shell queries and reads into one call or parallel tool calls when dependencies permit. For many authorized hosts, collect the necessary status fields in one bounded in-memory command per host and query independent hosts concurrently. Avoid a separate remote invocation for every scalar value. Keep host identity, each task's status, timeout and error distinct; sequence dependent mutations and checks on the same target.
+- Use the existing interpreter, environment, indexed search and native tools that actually finish the task fastest. Use FFF, `rg` or Git for indexed text/path queries when suitable. Do not make PowerShell itself perform a large parse, scan or aggregation if an available native program or a short in-memory Python routine does it more directly. Avoid repeated startup of shells or interpreters inside a loop; amortize it across the work.
+- Reuse established command paths and the current task's immutable inputs/verified receipts. Parse a metadata file once when several fields are needed, and compute compact summaries close to the data source. In live polling, read only the changed or outstanding results and bounded log suffixes; never retransfer or reparse every unchanged large result at every check. Revalidate if the file changes or at the required acceptance gate.
+- For large collections, prefer a single-pass enumeration and accumulation, native filters before object pipelines, and a list or direct stream instead of repeated array `+=`. Avoid outputting full arrays or JSON when counts, extrema, selected rows and errors answer the question. Serialize once at the necessary boundary.
+- Use `Measure-Command`, a stopwatch or existing wall-clock receipts to compare substantial competing approaches when performance is uncertain. Optimize actual completion time including shell startup, network round trips, parse/serialize, disk work and verification. Avoid profiling trivial operations as an extra ritual.
+
 ## Establish environment facts once
 
 Probe only facts that are required and not already known. During the task, retain a working map of:
@@ -99,7 +107,7 @@ Use `rg`, Git, Python, test runners, and project-specific tools for work they pe
 
 Avoid large nested expressions that combine PowerShell, JSON, regex, Python, backslashes, variables, and multiple quote layers.
 
-For short one-off multiline input, prefer a literal PowerShell here-string piped to the intended program. Create a durable script only when the logic is reusable, belongs to the task, and has a clear owner and lifecycle. Do not create mystery helper files merely to escape a difficult one-liner.
+For short one-off multiline input, prefer a literal PowerShell here-string piped to the resolved executable, or an in-memory command/standard input. Keep lightweight temporary scripts in memory when practical. Create a durable script only when the logic is reusable, the tooling requires a file, or the approved background launcher needs it. Keep necessary temporary files in one task-specific location and remove only those files after verification. Do not create mystery helper files merely to escape a difficult one-liner.
 
 When a command develops multiple escaping layers, simplify its structure before retrying it.
 
